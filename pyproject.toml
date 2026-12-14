@@ -1,0 +1,27 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=69"]
+
+[tool.black]
+line-length = 79
+target-version = ["py310"]
+
+[project]
+name = "pagebuilder"
+version = "1.0.0"
+requires-python = ">=3.10"
+authors = [{name = "IPQA", email = "ipqa.unc@gmail.com"}]
+license = {text = "MIT License"}
+readme = "README.md"
+
+
+dependencies = ["Jinja2>=3.1,<4"]
+
+[project.scripts]
+pagebuilder = "pagebuilder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ipqa-research/ipqa-web-page"
+
+[tool.setuptools.packages.find]
+include = ["pagebuilder", "pagebuilder.*"]

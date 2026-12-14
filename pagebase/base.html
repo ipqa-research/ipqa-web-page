@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}Instituto de Investigación y Desarrollo en Ingeniería de Procesos y Química Aplicada, UNC–CONICET.{% endblock %}">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>{% block title %}IPQA · UNC–CONICET{% endblock %}</title>
+  <link rel="icon" href="{{ root }}media/IPQA_logo.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="{{ root }}styles.css">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="{{ root }}" class="brand" aria-label="IPQA, inicio">
+        <img src="{{ root }}media/IPQA_logo.jpeg" alt="" width="414" height="177">
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="{{ root }}"{% if page == "inicio" %} aria-current="page"{% endif %}>Inicio</a>
+        <a href="{{ root }}quienes_somos/"{% if page == "quienes_somos" %} aria-current="page"{% endif %}>Quiénes somos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">IPQA <span>·</span> UNC–CONICET</p>
+        <p>Ciudad Universitaria, Córdoba, Argentina</p>
+      </div>
+      <address>
+        <p>Av. Vélez Sarsfield 1611</p>
+        <a href="mailto:ipqa.unc@gmail.com">ipqa.unc@gmail.com</a>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>

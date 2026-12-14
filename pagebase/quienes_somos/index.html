@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Quiénes somos · IPQA{% endblock %}
+{% block description %}Directorio de integrantes del IPQA, UNC–CONICET.{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="styles.css">
+{% endblock %}
+
+{% block content %}
+<section class="directory-header">
+  <div class="wrap">
+    <p class="eyebrow">IPQA <span>·</span> UNC–CONICET</p>
+    <h1>Quiénes somos</h1>
+    <p class="directory-intro">Directorio de integrantes del instituto.</p>
+  </div>
+</section>
+
+<div class="wrap directory">
+  {% if groups %}
+    <nav class="directory-nav" aria-label="Categorías del directorio">
+      {% for group in groups %}
+        <a href="#{{ group.id }}">{{ group.title }}</a>
+      {% endfor %}
+    </nav>
+    {% for group in groups %}
+      <section class="group" aria-labelledby="{{ group.id }}">
+        <h2 id="{{ group.id }}">{{ group.title }}</h2>
+        <ul class="people" role="list">
+          {% for last_name, first_name in group.people %}
+            <li>{{ last_name }}, {{ first_name }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  {% else %}
+    <p>El directorio está en actualización.</p>
+  {% endif %}
+</div>
+{% endblock %}
